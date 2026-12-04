@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #2b1b00;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.salanileo.Interface.ReportController">
+   <children>
+      <VBox prefHeight="200.0" prefWidth="100.0">
+         <children>
+            <Pane prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Button layoutX="16.0" layoutY="14.0" mnemonicParsing="false" onAction="#switchToDailySales" prefHeight="70.0" prefWidth="70.0" style="-fx-background-color: #f1e6d4;" text="Sales" textAlignment="CENTER" wrapText="true">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button layoutX="16.0" layoutY="96.0" mnemonicParsing="false" onAction="#switchToInventory" prefHeight="70.0" prefWidth="70.0" style="-fx-background-color: #f1e6d4;" text="Inventory" textAlignment="CENTER" wrapText="true">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button layoutX="16.0" layoutY="178.0" mnemonicParsing="false" onAction="#switchToBestSellers" prefHeight="70.0" prefWidth="70.0" style="-fx-background-color: #f1e6d4;" text="Best sellers" textAlignment="CENTER" wrapText="true">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+            </Pane>
+            <AnchorPane prefHeight="85.0" prefWidth="100.0">
+               <children>
+                  <Button layoutX="18.0" layoutY="31.0" mnemonicParsing="false" onAction="#switchToAdmin" prefHeight="24.0" prefWidth="65.0" style="-fx-background-color: #f1e6d4;" text="Back">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+            </AnchorPane>
+         </children>
+      </VBox>
+      <StackPane prefHeight="720.0" prefWidth="211.0" style="-fx-background-color: #f1e6d4;" HBox.hgrow="ALWAYS">
+         <children>
+            <VBox fx:id="bestSellersPane" spacing="16.0" style="-fx-background-color: #f1e6d4;">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Articoli più venduti">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Text>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Dal" />
+                        <DatePicker fx:id="bestSellersFrom" />
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="al" />
+                        <DatePicker fx:id="bestSellersTo" />
+                        <Button mnemonicParsing="false" onAction="#updateBestSellers" style="-fx-background-color: #2b1b00; -fx-text-fill: #f1e6d4;" text="Refresh" />
+                     </children>
+                  </HBox>
+                  <ScrollPane fitToWidth="true" style="-fx-background: #f1e6d4; -fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox fx:id="bestSellersBox" spacing="8.0" />
+                     </content>
+                  </ScrollPane>
+               </children>
+               <padding>
+                  <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+               </padding>
+            </VBox>
+            <VBox fx:id="inventoryPane" spacing="16.0" style="-fx-background-color: #f1e6d4;">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Inventory">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Text>
+                  <ScrollPane fitToWidth="true" style="-fx-background: #f1e6d4; -fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox fx:id="inventoryBox" spacing="8.0" />
+                     </content>
+                  </ScrollPane>
+               </children>
+               <padding>
+                  <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+               </padding>
+            </VBox>
+            <VBox fx:id="dailySalesPane" spacing="16.0" style="-fx-background-color: #f1e6d4;">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Vendite giornaliere">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Text>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Giorno" />
+                        <DatePicker fx:id="dailySalesDate" />
+                        <Button mnemonicParsing="false" onAction="#updateDailySales" style="-fx-background-color: #2b1b00; -fx-text-fill: #f1e6d4;" text="Refresh" />
+                     </children>
+                  </HBox>
+                  <HBox spacing="24.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Ordini:">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="dailyOrdersLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Articoli venduti:">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="dailyItemsLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Ricavi:">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="dailyRevenueLabel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold;">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <ScrollPane fitToWidth="true" style="-fx-background: #f1e6d4; -fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox fx:id="dailySalesBox" spacing="8.0" />
+                     </content>
+                  </ScrollPane>
+               </children>
+               <padding>
+                  <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+               </padding>
+            </VBox>
+         </children>
+      </StackPane>
+   </children>
+</HBox>

@@ -1,0 +1,11 @@
+classpath:/home/leo/.m2/repository/org/openjfx/javafx-controls/21.0.13/javafx-controls-21.0.13.jar	306:1792508080000
+classpath:/home/leo/.m2/repository/org/openjfx/javafx-graphics/21.0.13/javafx-graphics-21.0.13.jar	306:1792508080000
+classpath:/home/leo/.m2/repository/org/openjfx/javafx-base/21.0.13/javafx-base-21.0.13.jar	302:1792508080000
+classpath:/home/leo/.m2/repository/org/openjfx/javafx-fxml/21.0.13/javafx-fxml-21.0.13.jar	302:1792508080000
+classpath:/home/leo/.m2/repository/com/google/protobuf/protobuf-java/4.36.1/protobuf-java-4.36.1.jar	1795060:1788215321000
+modulepath:/home/leo/.m2/repository/org/openjfx/javafx-controls/21.0.13/javafx-controls-21.0.13-linux.jar	2582586:1792508080000
+modulepath:/home/leo/.m2/repository/org/openjfx/javafx-graphics/21.0.13/javafx-graphics-21.0.13-linux.jar	4684494:1792508080000
+modulepath:/home/leo/.m2/repository/org/openjfx/javafx-base/21.0.13/javafx-base-21.0.13-linux.jar	753229:1792508080000
+modulepath:/home/leo/.m2/repository/org/openjfx/javafx-fxml/21.0.13/javafx-fxml-21.0.13-linux.jar	130030:1792508080000
+modulepath:/home/leo/.m2/repository/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar	2618793:1792496216000
+modulepath:/home/leo/.m2/repository/org/mindrot/jbcrypt/0.4/jbcrypt-0.4.jar	17429:1487010211000
